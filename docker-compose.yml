@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  slam3r:
+    build: .
+    image: slam3r:latest
+    container_name: slam3r-gradio
+    labels:
+      - "slam3r=true"
+    ports:
+      - "7862:7862"
+    volumes:
+      - ../Replica:/data/Replica:ro
+      - ./results:/app/results
+    environment:
+      - CUDA_VISIBLE_DEVICES=0
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    command: ["python", "app.py", "--server_port", "7862", "--local_network"]
